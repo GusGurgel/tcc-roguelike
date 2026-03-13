@@ -40,8 +40,8 @@ func _ready() -> void:
 		asset_bundle = AssetBundle.new()
 		asset_bundle.load(json_loader.data)
 
-		var json_saver: JSONSaver = JSONSaver.new()
-		json_saver.save_json_data(asset_bundle.generate_json_game(), "res://data/asset_bundle.json")
+		# var json_saver: JSONSaver = JSONSaver.new()
+		# json_saver.save_json_data(asset_bundle.generate_json_game(), "res://data/asset_bundle.json")
 
 
 		game = load_game_from_path("res://data/asset_bundle.json", game_ui)

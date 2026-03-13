@@ -44,7 +44,6 @@ func add_entity(pos: Vector2i, entity: Entity, clone: bool = true) -> bool:
 	else:
 		add_child(entity_to_add)
 
-	layer.astar_grid.set_point_solid(entity_to_add.grid_position, true)
 	return true
 
 

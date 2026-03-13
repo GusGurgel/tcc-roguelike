@@ -73,9 +73,7 @@ func move_to(pos: Vector2i) -> void:
 		# Update entities dictionary
 		current_layer.entities.entities.erase(Utils.vector2i_to_string(grid_position))
 		current_layer.entities.entities[Utils.vector2i_to_string(pos)] = self
-		# Update astar_grid
-		current_layer.astar_grid.set_point_solid(grid_position, false) # free old location
-		current_layer.astar_grid.set_point_solid(pos, true) # block new location
+
 		grid_position = pos
 
 

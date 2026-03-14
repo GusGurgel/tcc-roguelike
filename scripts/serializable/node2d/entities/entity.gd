@@ -32,6 +32,10 @@ var base_damage: int = 0
 
 var turns_to_move: int = 1
 
+var experience_to_give: int = 0:
+	set(new_experience):
+		experience_to_give = clampi(new_experience, 0, new_experience)
+
 
 ## Callback called when the enters the field of view of the player.
 func _on_field_of_view_enter() -> void:
@@ -92,6 +96,8 @@ func copy(entity) -> void:
 	base_damage = entity.base_damage
 	turns_to_move = entity.turns_to_move
 
+	experience_to_give = entity.experience_to_give
+
 
 static func clone(entity) -> Variant:
 	var result_entity = Entity.new()
@@ -105,7 +111,7 @@ static func clone(entity) -> Variant:
 func load(data: Dictionary) -> void:
 	super.load(data)
 	Utils.copy_from_dict_if_exists(
-		self,
+		self ,
 		data,
 		[
 			"max_health",
@@ -113,7 +119,8 @@ func load(data: Dictionary) -> void:
 			"max_mana",
 			"mana",
 			"base_damage",
-			"turns_to_move"
+			"turns_to_move",
+			"experience_to_give"
 		]
 	)
 
@@ -129,5 +136,6 @@ func serialize() -> Dictionary:
 	result["mana"] = mana
 	result["base_damage"] = base_damage
 	result["turns_to_move"] = turns_to_move
+	result["experience_to_give"] = experience_to_give
 
 	return result

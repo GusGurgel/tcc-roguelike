@@ -135,12 +135,13 @@ func _handle_use_range_weapon(event_key: InputEventKey) -> void:
 				if mana >= range_weapon.mana_cost:
 					set_mana(mana - range_weapon.mana_cost)
 					pass_turns(turns_to_move)
-					var is_enemy_dead: bool = close_enemy.get_hit(self, get_range_damage())
+					var is_enemy_dead: bool = close_enemy.get_hit(self , get_range_damage())
 					if is_enemy_dead:
 						Globals.game_ui.prompt_text(
 							"[color=#88A8C5]%s[/color] kills [color=#d37073]%s[/color] using a %s." % \
 							[tile_name, close_enemy.tile_name, range_weapon.tile_name]
 						)
+						set_experience(experience + close_enemy.experience_to_give)
 					else:
 						Globals.game_ui.prompt_text(
 							"[color=#88A8C5]%s[/color] hits [color=#d37073]%s[/color] using a %s. (Damage: %d; %s Life: %d)." % \
@@ -161,6 +162,27 @@ func _handle_use_range_weapon(event_key: InputEventKey) -> void:
 		else:
 			Globals.game_ui.prompt_text("You won't have a range weapon!")
 
+func _handle_use_melee_weapon(enemy: Enemy):
+	var is_enemy_dead: bool = enemy.get_hit(self , get_melee_damage())
+	var weapon_name: String = "Fists" if melee_weapon == null else melee_weapon.tile_name
+	if is_enemy_dead:
+		Globals.game_ui.prompt_text(
+			"[color=#88A8C5]%s[/color] kills [color=#d37073]%s[/color] using %s." % \
+			[tile_name, enemy.tile_name, weapon_name]
+		)
+		set_experience(experience + enemy.experience_to_give)
+	else:
+		Globals.game_ui.prompt_text(
+			"[color=#88A8C5]%s[/color] hits [color=#d37073]%s[/color] using %s. (Damage: %d; %s Life: %d)." % \
+			[
+				tile_name,
+				enemy.tile_name,
+				weapon_name,
+				get_melee_damage(),
+				enemy.tile_name,
+				enemy.health
+			]
+		)
 
 func _handle_grab_item(event_key: InputEventKey) -> void:
 	if event_key.is_action_pressed("grab"):
@@ -202,7 +224,6 @@ func _handle_movement(event_key: InputEventKey):
 		if Globals.game.layers.get_current_layer().can_move_to_position(grid_position + move):
 			grid_position += move
 			update_fov.call_deferred()
-			pass_turns(turns_to_move)
 
 			for tile in Globals.game.layers.get_current_layer().get_tiles(grid_position):
 				var tile_item: Item = tile as Item
@@ -212,30 +233,14 @@ func _handle_movement(event_key: InputEventKey):
 						"[color=#fae7ac]%s[/color] (grab: g)" % tile_item.tile_name
 					)
 
+			pass_turns(turns_to_move)
+
 		else:
 			for tile in Globals.game.layers.get_current_layer().get_tiles(grid_position + move):
 				var enemy: Enemy = tile as Enemy
 				if enemy:
+					_handle_use_melee_weapon(enemy)
 					pass_turns(turns_to_move)
-					var is_enemy_dead: bool = enemy.get_hit(self, get_melee_damage())
-					var weapon_name: String = "Fists" if melee_weapon == null else melee_weapon.tile_name
-					if is_enemy_dead:
-						Globals.game_ui.prompt_text(
-							"[color=#88A8C5]%s[/color] kills [color=#d37073]%s[/color] using %s." % \
-							[tile_name, enemy.tile_name, weapon_name]
-						)
-					else:
-						Globals.game_ui.prompt_text(
-							"[color=#88A8C5]%s[/color] hits [color=#d37073]%s[/color] using %s. (Damage: %d; %s Life: %d)." % \
-							[
-								tile_name,
-								enemy.tile_name,
-								weapon_name,
-								get_melee_damage(),
-								enemy.tile_name,
-								enemy.health
-							]
-						)
 
 ## Update fov using player position
 func update_fov() -> void:
@@ -353,7 +358,7 @@ func load(data: Dictionary) -> void:
 	var to_copy: PackedStringArray = ["experience"]
 
 	Utils.copy_from_dict_if_exists(
-		self,
+		self ,
 		data,
 		to_copy,
 		to_copy

@@ -125,6 +125,11 @@ var enemies_configuration: Dictionary = {
 	"damage_multiplier_by_weight": 0.1,
 	"damage_max": 100,
 
+	"experience_base": 5,
+	"experience_multiplier_by_thread": 0.1,
+	"experience_multiplier_by_weight": 0.1,
+	"experience_max": 100,
+
 	"turns_to_move_base": 1,
 	"turns_to_move_multiplier_by_weight": 0.1,
 	"turns_to_move_max": 10

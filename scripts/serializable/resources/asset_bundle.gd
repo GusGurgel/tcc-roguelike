@@ -36,6 +36,7 @@ func add_texture(tile_data: Dictionary) -> String:
 
 	return name
 
+
 func add_tile_preset(tile: Tile) -> String:
 	var name = "%s_%d" % [tile.tile_name, int(Time.get_unix_time_from_system() + len(tile_preset_list.tiles_presets))]
 
@@ -190,6 +191,14 @@ func load_enemies(enemies_data: Array) -> void:
 			Globals.enemies_configuration["damage_max"]
 		)
 
+		enemy.experience_to_give = clampi(
+			Globals.enemies_configuration["experience_base"] * \
+			pow(1 + Globals.enemies_configuration["experience_multiplier_by_thread"], enemy_data["thread"]) + \
+			pow(1 + Globals.enemies_configuration["experience_multiplier_by_weight"], enemy_data["weight"]),
+			1,
+			Globals.enemies_configuration["experience_max"]
+		)
+
 		enemy.thread = enemy_data["thread"]
 		enemy.weight = enemy_data["weight"]
 		enemy.tile_description = enemy_data["tile_with_texture"]["description"]
@@ -291,6 +300,7 @@ func generate_json_game() -> Dictionary:
 		"tiles_presets": tile_preset_list.serialize(),
 		"turn": 0
 	}
+
 
 func load(data: Dictionary) -> void:
 	Globals.tile_preset_list = tile_preset_list

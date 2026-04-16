@@ -48,7 +48,15 @@ var is_transparent = false
 var has_collision = false
 
 var preset_name: String = ""
+## If texture_name exists in game texture list, the tile texture is changed.
 var texture_name: String = ""
+	# set(new_texture_name):
+	# 	var game = Globals.game
+	# 	if game and game.textures.textures.has(new_texture_name):
+	# 		texture_name = new_texture_name
+	# 		game.textures.get_texture(texture_name)
+	# 	else:
+	# 		Utils.print_warning("Texture %s not exists" % new_texture_name)
 
 var tile_name: String = ""
 var tile_description: String = ""
@@ -153,7 +161,7 @@ func load(data: Dictionary) -> void:
 		self_modulate = Color(data["color"])
 	
 	Utils.copy_from_dict_if_exists(
-		self,
+		self ,
 		data,
 		[
 			"preset_name",

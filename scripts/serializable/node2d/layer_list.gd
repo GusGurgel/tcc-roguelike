@@ -13,6 +13,11 @@ var layers_keys_ordered: Array
 var current_layer_index: int:
 	get():
 		return layers_keys_ordered.find(current_layer_key)
+	set(new_current_layer_index):
+		if new_current_layer_index < len(layers_keys_ordered):
+			current_layer_index = new_current_layer_index
+			switch_layer(layers_keys_ordered[new_current_layer_index])
+
 
 func _init():
 	layers["default"] = Layer.new()

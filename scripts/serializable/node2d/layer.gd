@@ -4,9 +4,10 @@ class_name Layer
 
 var astar_grid: AStarGrid2D = AStarGrid2D.new()
 
-var tiles: TileList = TileList.new(self)
-var entities: EntityList = EntityList.new(self)
-var items: ItemsList = ItemsList.new(self)
+var tiles: TileList = TileList.new(self )
+var entities: EntityList = EntityList.new(self )
+var items: ItemsList = ItemsList.new(self )
+var stairs: StairsList = StairsList.new(self )
 
 var layer_name: String
 
@@ -82,15 +83,21 @@ func load(data: Dictionary) -> void:
 	add_child(tiles)
 	move_child(tiles, 0)
 
+	stairs.load(data["stairs"])
+	stairs.name = "Stairs"
+	add_child(stairs)
+	move_child(stairs, 1)
+
 	entities.load(data["entities"])
 	entities.name = "Entities"
 	add_child(entities)
-	move_child(entities, 1)
+	move_child(entities, 2)
 
 	items.load(data["items"])
 	items.name = "Items"
 	add_child(items)
-	move_child(items, 2)
+	move_child(items, 3)
+
 
 	for room in data["rooms"]:
 		rooms.append(Utils.string_to_rect2i(room))
@@ -106,6 +113,7 @@ func serialize() -> Dictionary:
 		"tiles": tiles.serialize(),
 		"entities": entities.serialize(),
 		"items": items.serialize(),
-		"rooms": rooms_serialized
+		"stairs": stairs.serialize(),
+		"rooms": rooms_serialized,
 	}
 	return result

@@ -20,7 +20,11 @@ var layers: LayerList = LayerList.new()
 var melee_weapons_assets: Array[MeleeWeapon]
 var range_weapons_assets: Array[RangeWeapon]
 var enemies_assets: Array[Enemy]
+
 var healing_potion_asset: HealingPotion = HealingPotion.new()
+
+var stairs_up_preset_asset: Stairs = Stairs.new(Globals.StairsType.UP)
+var stairs_down_preset_asset: Stairs = Stairs.new(Globals.StairsType.DOWN)
 
 
 func add_texture(tile_data: Dictionary) -> String:
@@ -270,6 +274,9 @@ func generate_layer_list() -> void:
 			if Globals.rng.randi_range(0, 1) == 1:
 				layer.items.add_item(layer.find_random_free_space_on_room(room), healing_potion_asset)
 
+		# Add stairs
+		layer.stairs.set_tile_by_preset()
+
 		layers.layers[level.name] = layer
 		layers.layers_keys_ordered.append(level.name)
 
@@ -278,7 +285,7 @@ func generate_layer_list() -> void:
 	player_asset.grid_position = layers.get_current_layer().rooms[0].get_center()
 
 
-func load_healing_potion() -> void:
+func load_healing_potion_asset() -> void:
 	healing_potion_asset.texture_name = add_texture({
 		"name": Globals.healing_potion_defaults["tile_name"],
 		"texture": {
@@ -289,6 +296,27 @@ func load_healing_potion() -> void:
 	healing_potion_asset.tile_description = Globals.healing_potion_defaults["tile_description"]
 	healing_potion_asset.health_increase = Globals.healing_potion_defaults["health_increase"]
 	healing_potion_asset.tile_color_hex = Globals.healing_potion_defaults["tile_hex_color"]
+
+func load_stairs_presets_assets() -> void:
+	# Load stairs going up
+	stairs_up_preset_asset.texture_name = add_texture({
+		"name": Globals.up_stairs_defaults["tile_name"],
+		"texture": {
+			"tileset_position": Globals.up_stairs_defaults["tileset_position"]
+		}
+	})
+	stairs_up_preset_asset.tile_name = Globals.up_stairs_defaults["tile_name"]
+	stairs_up_preset_asset.tile_description = Globals.up_stairs_defaults["tile_description"]
+
+	# Load stairs going down
+	stairs_down_preset_asset.texture_name = add_texture({
+		"name": Globals.down_stairs_defaults["tile_name"],
+		"texture": {
+			"tileset_position": Globals.down_stairs_defaults["tileset_position"]
+		}
+	})
+	stairs_down_preset_asset.tile_name = Globals.down_stairs_defaults["tile_name"]
+	stairs_down_preset_asset.tile_description = Globals.down_stairs_defaults["tile_description"]
 
 
 ## Return a complete random generated game based on the asset_bundle
@@ -321,19 +349,17 @@ func load(data: Dictionary) -> void:
 	tile_preset_list.tiles_presets["default"] = default_tile
 
 	load_player(data["player"])
-
 	load_dungeon_levels(data["dungeon_levels"]["items"])
-
 	load_weapons(data["weapons"]["items"])
-
 	load_enemies(data["enemies"]["items"])
 
-	load_healing_potion()
+	load_healing_potion_asset()
+	load_stairs_presets_assets()
 
 	generate_layer_list()
 
 	Utils.copy_from_dict_if_exists(
-		self,
+		self ,
 		data,
 		[
 			"description",

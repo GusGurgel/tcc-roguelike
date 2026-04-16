@@ -38,6 +38,11 @@ enum EntityType {
 	ENEMY
 }
 
+enum StairsType {
+	UP,
+	DOWN
+}
+
 enum EnemyMode {
 	ENEMY_WANDERING,
 	ENEMY_CHASING
@@ -187,4 +192,22 @@ var healing_potion_defaults = {
 	"tile_description": "A potion that's heal 20 points of health",
 	"health_increase": 20,
 	"tile_hex_color": "#dc3545"
+}
+
+var up_stairs_defaults = {
+	"tileset_position": {
+		"x": 2,
+		"y": 6
+	},
+	"tile_name": "Up Stairs",
+	"tile_description": "A stair going up to the dungeon",
+}
+
+var down_stairs_defaults = {
+	"tileset_position": {
+		"x": 3,
+		"y": 6
+	},
+	"tile_name": "Down Stairs",
+	"tile_description": "A stair going down to the dungeon",
 }

@@ -12,6 +12,7 @@ var dict_string_to_enemy_type: Dictionary[String, Globals.EntityType] = {
 func string_to_enemy_type(string: String) -> Globals.EntityType:
 	return dict_string_to_enemy_type.get(string.strip_edges().to_lower(), dict_string_to_enemy_type["default"])
 
+
 var dict_string_to_item_type: Dictionary[String, Globals.ItemType] = {
 	"default" = Globals.ItemType.ITEM,
 	"item" = Globals.ItemType.ITEM,
@@ -21,6 +22,22 @@ var dict_string_to_item_type: Dictionary[String, Globals.ItemType] = {
 }
 func string_to_item_type(string: String) -> Globals.ItemType:
 	return dict_string_to_item_type.get(string.strip_edges().to_lower(), dict_string_to_item_type["default"])
+
+
+var dict_string_to_stairs_type: Dictionary[String, Globals.StairsType] = {
+	"default" = Globals.StairsType.UP,
+	"up" = Globals.StairsType.UP,
+	"down" = Globals.StairsType.DOWN
+}
+var dict_stairs_type_to_string: Dictionary[Globals.StairsType, String] = {
+	Globals.StairsType.UP: "up",
+	Globals.StairsType.DOWN: "down"
+}
+func string_to_stairs_type(string: String) -> Globals.StairsType:
+	return dict_string_to_stairs_type.get(string.strip_edges().to_lower(), dict_string_to_stairs_type["default"])
+func stairs_type_to_string(stairs_type: Globals.StairsType) -> String:
+	return dict_string_to_stairs_type.get(stairs_type, Globals.StairsType.UP)
+
 
 ## Return true if any element of array has propriety == value. Else, returns false.
 func any_of_array_has_propriety_with_value(

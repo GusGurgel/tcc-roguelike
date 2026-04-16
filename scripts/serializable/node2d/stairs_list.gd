@@ -1,0 +1,2 @@
+extends TileList
+class_name StairsList
